@@ -28,7 +28,7 @@ Code and pretrained models will be released here soon.
 ```bibtex
 @inproceedings{JimenezAgudo2026Deformable,
   title     = {Deformable Triangle Splatting: Flexible Primitives for Real-Time Radiance Field Rendering},
-  author    = {Jim{\'e}nez-Ayguad{\'e}, Oriol and Agudo, Antonio},
+  author    = {Jiménez-Ayguadé, Oriol and Agudo, Antonio},
   booktitle = {European Conference on Computer Vision (ECCV)},
   year      = {2026},
 }
