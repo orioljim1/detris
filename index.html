@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deformable Triangle Splatting (DETRIS)</title>
+<meta name="description" content="Deformable Triangle Splatting: Flexible Primitives for Real-Time Radiance Field Rendering">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- ===== sticky nav ===== -->
+<nav id="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">DETRIS</a>
+    <div class="nav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#demo">Live&nbsp;Demo</a>
+      <a href="#shapes">Shapes</a>
+      <a href="#results">Results</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== hero ===== -->
+<header id="top" class="hero">
+  <h1 class="title">Deformable Triangle Splatting</h1>
+  <p class="subtitle">Flexible Primitives for Real-Time Radiance Field Rendering</p>
+
+  <p class="authors">
+    <a href="#">Oriol Jiménez-Ayguadé</a> &nbsp;·&nbsp; <a href="#">Antonio Agudo</a>
+  </p>
+  <p class="affil">Institut de Robòtica i Informàtica Industrial, CSIC-UPC, Barcelona</p>
+  <p class="venue">ECCV 2026</p>
+
+  <div class="buttons">
+    <a class="btn" href="#"><i class="ai ai-arxiv"></i> arXiv</a>
+    <a class="btn" href="https://github.com/orioljim1/detris"><i class="fab fa-github"></i> Code</a>
+  </div>
+
+  <div class="hero-video">
+    <video autoplay muted loop playsinline preload="auto" poster="static/images/demo_poster.jpg">
+      <source src="static/videos/demo.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="tagline">A single deformable triangle represents non-convex shapes — view-independent, sharp, and real-time.</p>
+</header>
+
+<!-- ===== abstract ===== -->
+<section id="abstract" class="section">
+  <h2>Abstract</h2>
+  <p class="prose">
+    Recent radiance-field methods represent scenes with 2D primitives that offer surface alignment and efficient
+    rasterization, from Gaussian disks to triangles, yet all rely on <b>convex boundaries</b>: curved and concave
+    structures demand excessive primitives. We introduce <b>Deformable Triangle Splatting (DETRIS)</b>, which augments
+    each triangle with <b>K control points per edge</b>, each a single learnable scalar displacement that shifts the
+    boundary inward or outward — enabling <b>non-convex</b> shape representation while preserving the three base
+    vertices that define the 3D plane. To render these primitives differentiably, we design a rasterization pipeline in
+    the triangle's <b>barycentric coordinate space</b>, ensuring <b>view-consistent</b> rendering: a winding-number test
+    classifies pixels as inside/outside, and a smooth distance-based window controlled by learnable sharpness and corner
+    smoothness produces the opacity. DETRIS outperforms recent non-volumetric primitives in visual quality and
+    versatility while remaining competitive in rendering speed.
+  </p>
+</section>
+
+<!-- ===== method ===== -->
+<section id="method" class="section alt">
+  <h2>Method</h2>
+  <img class="figure" src="static/images/pipeline.png" alt="DETRIS pipeline">
+  <p class="cap"><b>Overview.</b> A sparse SfM point cloud initializes one triangle per point. Each triangle is projected
+    and mapped to a canonical barycentric frame; K control points per edge displace the boundary along edge normals,
+    producing a deformable piecewise-linear contour. The deformed polygon is rendered with a winding-number inside test,
+    a polynomial smooth-minimum distance field with corner smoothness δ, a power-law opacity window σ, and SH color —
+    all composed via front-to-back α-blending and optimized end-to-end.</p>
+</section>
+
+<!-- ===== interactive live demo ===== -->
+<section id="demo" class="section">
+  <h2>Live Demo — Deform a Primitive</h2>
+  <p class="prose center">Drag the <span class="dot green"></span> <b>control points</b> to deform the boundary, or the
+    <span class="dot red"></span> <b>vertices</b> to move the triangle. Try the presets to form non-convex shapes — exactly
+    what a single DETRIS primitive can learn. Canvas fill uses the non-zero winding rule, just like our rasterizer.</p>
+
+  <div class="demo-wrap">
+    <canvas id="deformCanvas" width="720" height="480"></canvas>
+    <div class="demo-controls">
+      <div class="ctl"><label>Control points per edge (K): <b id="kVal">3</b></label>
+        <input id="kSlider" type="range" min="1" max="6" value="3"></div>
+      <div class="ctl"><label>Sharpness (σ): <b id="sigVal">2.0</b></label>
+        <input id="sigSlider" type="range" min="0.3" max="6" step="0.1" value="2.0"></div>
+      <div class="ctl"><label>Corner smoothness (δ): <b id="delVal">0.10</b></label>
+        <input id="delSlider" type="range" min="0" max="1" step="0.01" value="0.10"></div>
+      <div class="presets">
+        <span>Presets:</span>
+        <button data-preset="triangle">Triangle</button>
+        <button data-preset="circle">Circle</button>
+        <button data-preset="arrow">Arrow</button>
+        <button data-preset="crescent">Crescent</button>
+      </div>
+      <button id="resetBtn" class="reset">↺ Reset</button>
+      <label class="chk"><input type="checkbox" id="showFalloff" checked> show opacity falloff</label>
+    </div>
+  </div>
+</section>
+
+<!-- ===== single-primitive shapes ===== -->
+<section id="shapes" class="section alt">
+  <h2>One Primitive, Many Shapes</h2>
+  <p class="prose center">A <b>single</b> deformable triangle (K=3) fits convex and non-convex targets that rigid
+    triangles cannot represent and Gaussians cannot render with sharp edges. Hover to compare target vs. ours.</p>
+  <div id="shapeGallery" class="shape-grid"></div>
+</section>
+
+<!-- ===== results / comparisons ===== -->
+<section id="results" class="section">
+  <h2>Results</h2>
+
+  <h3>Ours vs. Triangle Splatting</h3>
+  <p class="prose center">Drag the divider. Our deformable primitives resolve fine structures where rigid triangles show
+    tessellation artifacts.</p>
+  <div id="qualSliders"></div>
+
+  <h3>What the deformations contribute</h3>
+  <p class="prose center">Full model vs. the same model with all control-point displacements zeroed (rigid). The signal
+    concentrates at fine boundaries.</p>
+  <div class="slider-row" id="defSliders"></div>
+
+  <h3>Real-time fly-throughs</h3>
+  <p class="prose center">Camera paths rendered through trained DETRIS scenes.</p>
+  <div class="video-grid" id="orbitGrid">
+    <figure><video autoplay muted loop playsinline preload="metadata"><source src="static/videos/counter_orbit.mp4" type="video/mp4"></video><figcaption>Counter</figcaption></figure>
+    <figure><video autoplay muted loop playsinline preload="metadata"><source src="static/videos/bicycle_orbit.mp4" type="video/mp4"></video><figcaption>Bicycle</figcaption></figure>
+    <figure><video autoplay muted loop playsinline preload="metadata"><source src="static/videos/stump_orbit.mp4" type="video/mp4"></video><figcaption>Stump</figcaption></figure>
+    <figure><video autoplay muted loop playsinline preload="metadata"><source src="static/videos/treehill_orbit.mp4" type="video/mp4"></video><figcaption>Treehill</figcaption></figure>
+  </div>
+
+</section>
+
+<!-- ===== bibtex ===== -->
+<section id="bibtex" class="section alt">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" id="copyBib"><i class="fas fa-copy"></i> copy</button>
+<pre id="bibText">@inproceedings{JimenezAgudo2026Deformable,
+  title     = {Deformable Triangle Splatting: Flexible Primitives for
+               Real-Time Radiance Field Rendering},
+  author    = {Jiménez-Ayguadé, Oriol and Agudo, Antonio},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2026},
+}</pre>
+  </div>
+</section>
+
+<footer>
+  <p>Built on <a href="https://github.com/trianglesplatting/triangle-splatting">Triangle Splatting</a> and
+     <a href="https://github.com/graphdeco-inria/gaussian-splatting">3D Gaussian Splatting</a>.
+     Page design inspired by academic project-page templates.</p>
+</footer>
+
+<script src="static/js/demo.js"></script>
+</body>
+</html>

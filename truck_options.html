@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deformation-slider box options</title>
+<style>
+ body{margin:0;background:#0f1115;color:#e7ecf3;font:15px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+ .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 70px}
+ h1{font-size:23px;margin:0 0 6px} .sub{color:#9aa6b6;margin:0 0 20px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+ .box.contain img{object-fit:contain;object-position:center}
+ .box.coverbot img{object-fit:cover;object-position:center bottom}
+ .opt{background:#171a21;border:1px solid #2a313c;border-radius:10px;padding:12px}
+ .opt h2{font-size:17px;margin:0 0 2px} .opt .meta{font-size:12.5px;color:#9aa6b6;margin:0 0 10px;min-height:46px}
+ .box{position:relative;background:#000;border-radius:7px;overflow:hidden;border:1px solid #2a313c;margin-bottom:8px}
+ .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+ .lbl{font-size:11px;color:#9fd0ff;margin:0 0 4px}
+ .good{color:#9be7a8;font-weight:600} .bad{color:#ff9a93;font-weight:600} .warn{color:#ffcf6b;font-weight:600}
+ .rec{outline:2px solid #3fb950}
+ code{background:#0b0d11;border:1px solid #2a313c;border-radius:4px;padding:1px 5px;font-size:12.5px}
+</style></head>
+<body><div class="wrap">
+ <h1>Deformation-slider — box aspect options</h1>
+ <p class="sub">Truck render is 1.79 aspect; the other deformation scenes are 1.50. Each option shows the actual crop on <b>Truck</b> (loses right) and on a 1.50 scene <b>Counter</b> (loses top/bottom). All use <code>object-fit:cover; object-position:left</code>. Pick A / B / C / D.</p>
+ <h2 style="font-size:19px;margin:6px 0 4px">Option F — all 4 deformation scenes (uniform 1.79 box, fill, crop off TOP — bottom + inset kept)</h2>
+ <p class="sub" style="margin:0 0 12px">Truck fills exactly (no crop); Counter / Bonsai / Bicycle crop ~16% off the top to fill (bottom + inset untouched). Same box size, no bars.</p>
+ <div class="grid" style="margin-bottom:30px">
+   <div class="opt"><div class="lbl">Truck</div><div class="box coverbot" style="aspect-ratio:1.79;border-radius:7px"><img src="static/images/def_truck_full.png" style="object-position:center bottom"></div></div>
+   <div class="opt"><div class="lbl">Counter</div><div class="box coverbot" style="aspect-ratio:1.79"><img src="static/images/def_counter_full.png" style="object-position:center bottom"></div></div>
+   <div class="opt"><div class="lbl">Bonsai</div><div class="box coverbot" style="aspect-ratio:1.79"><img src="static/images/def_bonsai_full.png" style="object-position:center bottom"></div></div>
+   <div class="opt"><div class="lbl">Bicycle</div><div class="box coverbot" style="aspect-ratio:1.79"><img src="static/images/def_bicycle_full.png" style="object-position:center bottom"></div></div>
+ </div>
+ <h2 style="font-size:19px;margin:24px 0 10px">All options (truck + counter)</h2>
+ <div class="grid">
+   <div class="opt">
+     <h2>Option A</h2><p class="meta">Box <b>1.50</b> (current).<br>Truck: <span class="bad">−16% right</span> · Counter: <span class="good">0%</span></p>
+     <div class="lbl">Truck</div><div class="box" style="aspect-ratio:1.5"><img src="static/images/def_truck_full.png"></div>
+     <div class="lbl">Counter</div><div class="box" style="aspect-ratio:1.5"><img src="static/images/def_counter_full.png"></div>
+   </div>
+   <div class="opt">
+     <h2>Option B</h2><p class="meta">Box <b>1.60</b>.<br>Truck: <span class="warn">−10.7% right</span> · Counter: <span class="warn">−6.3% v</span></p>
+     <div class="lbl">Truck</div><div class="box" style="aspect-ratio:1.6"><img src="static/images/def_truck_full.png"></div>
+     <div class="lbl">Counter</div><div class="box" style="aspect-ratio:1.6"><img src="static/images/def_counter_full.png"></div>
+   </div>
+   <div class="opt">
+     <h2>Option C</h2><p class="meta">Box <b>1.65</b>.<br>Truck: <span class="warn">−7.9% right</span> · Counter: <span class="warn">−9.1% v</span></p>
+     <div class="lbl">Truck</div><div class="box" style="aspect-ratio:1.65"><img src="static/images/def_truck_full.png"></div>
+     <div class="lbl">Counter</div><div class="box" style="aspect-ratio:1.65"><img src="static/images/def_counter_full.png"></div>
+   </div>
+   <div class="opt rec">
+     <h2>Option D ★</h2><p class="meta">Per-image native: Truck box <b>1.79</b>, others <b>1.50</b>.<br>Truck: <span class="good">0%</span> · Counter: <span class="good">0%</span> · truck cell a bit shorter</p>
+     <div class="lbl">Truck (box 1.79)</div><div class="box" style="aspect-ratio:1.79"><img src="static/images/def_truck_full.png"></div>
+     <div class="lbl">Counter (box 1.50)</div><div class="box" style="aspect-ratio:1.5"><img src="static/images/def_counter_full.png"></div>
+   </div>
+   <div class="opt rec">
+     <h2>Option E ★</h2><p class="meta">Uniform box <b>1.79</b> for all; scale the 1.50 scenes <b>down to fit</b> (no crop).<br>Truck: <span class="good">0%</span> · Counter: <span class="good">0% (side bars)</span> · same box size</p>
+     <div class="lbl">Truck (fills)</div><div class="box contain" style="aspect-ratio:1.79"><img src="static/images/def_truck_full.png"></div>
+     <div class="lbl">Counter (scaled to fit)</div><div class="box contain" style="aspect-ratio:1.79"><img src="static/images/def_counter_full.png"></div>
+   </div>
+   <div class="opt">
+     <h2>Option F</h2><p class="meta">Uniform box <b>1.79</b>; the 1.50 scenes fill by cropping — anchored <b>bottom</b> (the red inset is bottom-right, so this keeps it; crops ~16% off the top).<br>Truck: <span class="good">0%</span> · Counter: <span class="warn">−16% top</span> · same box, no bars</p>
+     <div class="lbl">Truck (fills)</div><div class="box" style="aspect-ratio:1.79"><img src="static/images/def_truck_full.png"></div>
+     <div class="lbl">Counter (crop top, keep inset)</div><div class="box coverbot" style="aspect-ratio:1.79"><img src="static/images/def_counter_full.png"></div>
+   </div>
+ </div>
+ <p class="sub" style="margin-top:22px"><b>Note:</b> the red magnified inset on Counter/Bonsai/Bicycle is at the <b>bottom-right</b> (not the top), so Option F anchors the crop to the bottom to preserve it. ★ D = zero loss, uneven heights. ★ E = uniform size, zero crop, small side bars. F = uniform size, no bars, loses ~16% off the top of the 3 scenes. Tell me A, B, C, or D and I'll apply it to the live deformation sliders.</p>
+</div></body></html>
