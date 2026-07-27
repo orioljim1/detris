@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="">Project Page</a> &nbsp;|&nbsp;
-  <a href="">arXiv</a> &nbsp;|&nbsp;
+  <a href="https://arxiv.org/abs/2607.22446">arXiv</a> &nbsp;|&nbsp;
   <a href="">Paper</a>
 </p>
 
