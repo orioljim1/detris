@@ -10,9 +10,9 @@
 <p align="center"><b>ECCV 2026</b></p>
 
 <p align="center">
-  <a href="">Project Page</a> &nbsp;|&nbsp;
+  <a href="https://orioljim1.github.io/detris/">Project Page</a> &nbsp;|&nbsp;
   <a href="https://arxiv.org/abs/2607.22446">arXiv</a> &nbsp;|&nbsp;
-  <a href="">Paper</a>
+  <a href="https://arxiv.org/pdf/2607.22446">Paper</a>
 </p>
 
 ---
